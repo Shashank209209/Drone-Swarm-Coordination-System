@@ -132,7 +132,6 @@ Displays:
 Developed as a Second Semester Engineering Project.
 
 
-
-## 📜 License
+##  License
 
 This project is developed for academic and educational purposes.
