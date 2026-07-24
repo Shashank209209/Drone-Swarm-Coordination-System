@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-swarm-bg: #0a0a0f;
+  --color-swarm-panel: #14141d;
+  --color-swarm-panel-light: #1e1e2d;
+  --color-swarm-blue: #00f0ff; /* Neon Blue */
+  --color-swarm-blue-dim: rgba(0, 240, 255, 0.15);
+  --color-swarm-red: #ff007f; /* Neon Pink replacing Red */
+  --color-swarm-red-dim: rgba(255, 0, 127, 0.15);
+  --color-swarm-green: #39ff14; /* Neon Green */
+  --color-swarm-green-dim: rgba(57, 255, 20, 0.15);
+  --color-swarm-yellow: #ffcf00;
+  --color-swarm-purple: #9d4edd; /* Neon Purple */
+  --color-swarm-purple-dim: rgba(157, 78, 221, 0.15);
+  
+  /* Cyber-tech Landing Page Neon Theme */
+  --color-neon-purple: #9d4edd;
+  --color-neon-pink: #ff007f;
+  --color-neon-blue: #00f0ff;
+
+  --font-orbitron: 'Orbitron', sans-serif;
+  --font-rajdhani: 'Rajdhani', sans-serif;
+  --font-inter: 'Inter', sans-serif;
+
+  --animate-radar: radar 4s linear infinite;
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-fade-in-up: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  
+  @keyframes radar {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  @keyframes float {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(2deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+  }
+  @keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-swarm-bg text-white font-inter overflow-x-hidden;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-orbitron tracking-wider;
+  }
+}
+
+@layer utilities {
+  .hud-border {
+    @apply border border-swarm-panel-light relative;
+  }
+  .hud-border::before {
+    content: '';
+    @apply absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 border-neon-blue;
+  }
+  .hud-border::after {
+    content: '';
+    @apply absolute bottom-0 right-0 w-2 h-2 border-b-2 border-r-2 border-neon-purple;
+  }
+  
+  .hud-border-alert {
+    @apply border border-swarm-red-dim relative;
+  }
+  .hud-border-alert::before {
+    content: '';
+    @apply absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 border-neon-pink;
+  }
+  .hud-border-alert::after {
+    content: '';
+    @apply absolute bottom-0 right-0 w-2 h-2 border-b-2 border-r-2 border-neon-pink;
+  }
+  
+  .glass-panel {
+    @apply bg-swarm-panel/80 backdrop-blur-md border border-swarm-panel-light shadow-[0_0_15px_rgba(0,0,0,0.5)];
+  }
+  
+  .glass-panel-interactive {
+    @apply bg-swarm-panel/80 backdrop-blur-md border border-swarm-panel-light shadow-[0_0_15px_rgba(0,0,0,0.5)] hover:border-swarm-blue/50 transition-colors duration-300;
+  }
+  
+  .text-glow-blue {
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.7);
+  }
+  .text-glow-red {
+    text-shadow: 0 0 10px rgba(255, 59, 59, 0.7);
+  }
+  .text-glow-green {
+    text-shadow: 0 0 10px rgba(57, 255, 20, 0.7);
+  }
+  
+  /* Scrollbar hiding for clean HUD look */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Base leaflet map styles override */
+.leaflet-container {
+  @apply bg-swarm-panel z-0;
+}
+.leaflet-popup-content-wrapper {
+  background-color: var(--color-swarm-panel) !important;
+  color: white !important;
+  border: 1px solid var(--color-swarm-blue) !important;
+  border-radius: 0 !important;
+}
+.leaflet-popup-tip {
+  background-color: var(--color-swarm-panel) !important;
+  border: 1px solid var(--color-swarm-blue) !important;
+}
